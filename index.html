@@ -6,11 +6,24 @@
   <title>My Portfolio</title>
 
   <style>
+    /* Light Mode */
     body {
       font-family: Arial, sans-serif;
       background-color: #ffffff;
+      color: #000;
       margin: 0;
       padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background-color: #1c1c1c;
+      color: #e6e6e6;
+    }
+    body.dark section {
+      background-color: #2a2a2a;
+      box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.1);
     }
 
     header {
@@ -27,7 +40,7 @@
     section {
       background-color: white;
       padding: 15px;
-      margin-bottom: 20px;
+      margin-top: 20px;
       border-radius: 5px;
       box-shadow: 0px 0px 5px rgba(0,0,0,0.1);
     }
@@ -38,19 +51,70 @@
       text-align: center;
       padding: 10px;
       font-size: 14px;
+      margin-top: 20px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tab-button {
+      padding: 10px 15px;
+      background-color: #486148;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .tab-button.active {
+      background-color: #2f402f;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      background-color: #ffffff;
+      border: 2px solid #486148;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    body.dark .theme-toggle {
+      background-color: #2a2a2a;
+      color: white;
+      border-color: #ffffff;
     }
   </style>
 </head>
 
 <body>
+
+  <!-- Dark / Light Mode Button -->
+  <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+
   <!-- Header -->
   <header>
     <h1>My Portfolio</h1>
     <p>University of Texas at El Paso</p>
   </header>
 
-  <!-- Main content -->
   <main>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-button active" onclick="showTab('about')">About</button>
+      <button class="tab-button" onclick="showTab('projects')">Projects</button>
+      <button class="tab-button" onclick="showTab('contact')">Contact</button>
+    </div>
+
     <!-- About Section -->
     <section id="about">
       <h2>About Me</h2>
@@ -58,7 +122,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects">
+    <section id="projects" style="display:none;">
       <h2>My Projects</h2>
       <p>Here are a few small projects I’ve worked on:</p>
       <ul>
@@ -68,16 +132,38 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
+    <section id="contact" style="display:none;">
       <h2>Contact Me</h2>
       <p>Email: <a href="mailto:pdiaz16@miners.utep.edu">pdiaz16@miners.utep.edu</a></p>
       <p>LinkedIn: <a href="https://linkedin.com/in/paloma-diaz05" target="_blank">linkedin.com/in/paloma-diaz05</a></p>
     </section>
+
   </main>
 
   <!-- Footer -->
   <footer>
     <p>© 2025 Paloma Diaz. All rights reserved.</p>
   </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+      document.getElementById(tabId).style.display = "block";
+
+      document.querySelectorAll(".tab-button").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+
+      const button = document.querySelector(".theme-toggle");
+      button.textContent = document.body.classList.contains("dark")
+        ? "Light Mode"
+        : "Dark Mode";
+    }
+  </script>
+
 </body>
 </html>
